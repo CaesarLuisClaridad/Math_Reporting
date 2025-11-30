@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group ni Patrick</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Group Number Generator</h2>
+
+      <div class="box1">
+        <label>Group 1</label>
+        <p>[ <span id="group1"></span> ]</p>
+
+        <label>Group 2</label>
+        <p>[ <span id="group2"></span> ]</p>
+
+        <label>Group 3</label>
+        <p>[ <span id="group3"></span> ]</p>
+      </div>
+
+      <div class="box2">
+        <button id="b1" onclick="generateNumber(1)">Group 1</button>
+        <button id="b2" onclick="generateNumber(2)">Group 2</button>
+        <button id="b3" onclick="generateNumber(3)">Group 3</button>
+        <div class="clearbtn">
+            <button id="clear" onclick="clearData()">Clear Data</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const g1 = document.getElementById("group1");
+      const g2 = document.getElementById("group2");
+      const g3 = document.getElementById("group3");
+
+      function generateNumber(group) {
+        let num = Math.floor(Math.random() * 100) + 1;
+
+        if (group === 1) g1.innerHTML += num + ", ";
+        if (group === 2) g2.innerHTML += num + ", ";
+        if (group === 3) g3.innerHTML += num + ", ";
+      }
+
+      function clearData(){
+        g1.innerHTML = "";
+        g2.innerHTML = "";
+        g3.innerHTML = "";
+      }
+    </script>
+  </body>
+</html>
